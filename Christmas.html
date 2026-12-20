@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>给你的圣诞礼物</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root{box-sizing:border-box;color-scheme:dark;--sky:#0a0e27;--gold:#cfae6e;--paper:#efe3c8;--berry:#6e1a28;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+        *{box-sizing:inherit}
+        html{background:var(--sky);scroll-padding-top:env(safe-area-inset-top,0px)}
+        body{margin:0;min-height:100vh;color:var(--paper);background:radial-gradient(ellipse at 80% 0,#3a2457,transparent 60%),radial-gradient(ellipse at 0 70%,#4a1830,transparent 55%),var(--sky);font:300 16px/2 "Noto Serif SC",serif;letter-spacing:.08em;text-align:center}
+        main{position:relative;z-index:1;max-width:440px;margin:auto;padding:56px 22px 70px}
+        h1{font-weight:300;font-size:28px;color:var(--gold);margin:0;letter-spacing:.2em}
+        button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;background:none;border:0;padding:0}
+        button:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+        .btn{border:1px solid var(--gold);color:var(--gold);padding:8px 30px;margin-top:28px;box-shadow:0 0 0 3px var(--sky),0 0 0 4px #cfae6e66}
+        #moon{display:block;margin:0 0 4px auto;width:40px;height:40px;border-radius:50%;box-shadow:inset -11px 6px 0 0 #f3dfa8}
+        .scene{display:block;width:calc(100% + 44px);margin:28px -22px 0}
+        .lights{display:flex;justify-content:space-between;margin:14px 0;border-top:1px solid var(--gold)}
+        .lights i{width:11px;height:17px;border-radius:50%;background:#ffd98a;box-shadow:0 0 12px 3px #ffd98a88;animation:tw 1.4s infinite alternate;opacity:.5}
+        .lights i:nth-child(even){margin-top:9px;background:#e0606c;box-shadow:0 0 12px 3px #e0606c88;animation-delay:-.7s}
+        .card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;width:100%;min-height:300px;color:var(--gold);background:var(--berry);border-radius:160px 160px 6px 6px;border:1px solid var(--gold);box-shadow:inset 0 0 0 7px var(--berry),inset 0 0 0 8px #cfae6e88,0 24px 60px #0009}
+        .seal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#4a2f0c;background:radial-gradient(circle at 35% 30%,#f6e2ae,#a8813f)}
+        .paper{background:var(--paper);color:#3b2418;padding:30px 26px;text-align:left;white-space:pre-line;box-shadow:inset 0 0 40px #8a5a2a55,0 24px 60px #0009}
+        #box{position:relative;display:block;width:180px;height:170px;margin:56px auto 24px;transition:transform .25s}
+        #box i{position:absolute;left:10px;right:10px;bottom:0;height:115px;background:linear-gradient(90deg,#7b2032 43%,#e8cf98 43% 57%,#551220 57%)}
+        #box i+i{left:0;right:0;bottom:115px;height:36px;transition:.9s}
+        #box.open i+i{transform:translateY(-70px) rotate(-14deg);opacity:0}
+        .secret{display:block;width:40px;height:40px;color:#fff3c4;opacity:.45;animation:tw 2s infinite alternate}
+        .dot{position:fixed;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
+        .shoot{position:fixed;top:12%;left:100%;width:90px;height:1px;background:linear-gradient(90deg,#fff,transparent);rotate:-25deg;animation:shoot 7s linear infinite}
+        @keyframes tw{to{opacity:1}}
+        @keyframes shoot{0%,80%{translate:0 0}100%{translate:-140vw 65vw}}
+        #toast{margin:14px 0;padding:12px 16px;background:var(--paper);color:#3b2418;border:1px solid var(--gold);animation:in .5s}
+        section:not([hidden]){animation:in .8s ease}
+        @keyframes in{from{opacity:0;translate:0 8px}}
+        html{scroll-behavior:smooth}
+        section{margin-top:24px}
+        .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .scratch{position:relative;min-height:120px;display:grid;place-items:center;padding:10px;background:var(--paper);color:#3b2418;font-size:17px;user-select:none}
+        .scratch canvas{position:absolute;inset:0;touch-action:none;cursor:pointer}
+        #yard{position:relative;height:180px;border:1px solid var(--gold)}
+        #ginger{position:absolute;left:40%;top:35%;font-size:44px;line-height:1.3;transition:.3s}
+        #pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+        #pairs button{height:90px;font-size:32px;color:var(--gold);background:var(--berry);border:1px solid var(--gold);border-radius:8px}
+        .cards .scratch{min-height:140px;border:4px double #a8813f;border-radius:12px;box-shadow:0 10px 24px #0007;overflow:hidden}
+        .cards .miss{filter:saturate(.5);opacity:.85}
+        .cards .win{background:#fbe7ae;box-shadow:0 0 28px 8px #ffd98a99;font-weight:500}
+        .burst{position:fixed;z-index:4;top:-12px;width:8px;height:8px;rotate:45deg;background:#ffd98a;pointer-events:none;animation:drop 2.6s ease-in forwards}
+        @keyframes drop{to{translate:0 108vh;rotate:400deg}}
+        [hidden]{display:none!important}
+        @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    </style>
+</head>
+<body>
+<main>
+    <button id="moon" aria-label="月亮"></button>
+    <h1>Merry Christmas</h1>
+    <div id="count"></div>
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <section id="s1"><button class="card" id="card"><span>寄给你的一封星夜来信</span><span class="seal">✦</span><small>轻触蜡封打开</small></button></section>
+    <section id="s2" hidden><div class="paper" id="letter"></div><button class="btn" data-go="s5">来玩两个小游戏</button></section>
+    <section id="s5" hidden>
+        <p id="catchTip">游戏一：抓住调皮的姜饼人 0/5</p><div id="yard"><button id="ginger" aria-label="姜饼人"><svg viewBox="0 0 60 70" width="54"><g fill="#b9793f" stroke="#b9793f" stroke-width="12" stroke-linecap="round"><circle cx="30" cy="17" r="10"/><path d="M30 30v18M14 34h32M30 46l-13 16M30 46l13 16" fill="none"/></g><g fill="#fff4e0"><circle cx="26" cy="15" r="2"/><circle cx="34" cy="15" r="2"/><circle cx="30" cy="36" r="2.5"/><circle cx="30" cy="45" r="2.5"/></g></svg></button></div>
+        <p id="pairTip">游戏二：翻牌找到一样的图案</p><div id="pairs"></div>
+        <button class="btn" data-go="s4">去拆礼物</button></section>
+    <section id="s4" hidden><p id="tip">拆开看看吧</p><button id="box" aria-label="拆礼物"><i></i><i></i></button><div id="gift" hidden></div></section>
+    <p><small id="found">星空里藏着 3 颗会发光的星星，找找看</small></p>
+    <svg class="scene" viewBox="0 0 400 310"><defs><radialGradient id="au" cx=".35" cy=".3" r=".8"><stop stop-color="#fbe9b7"/><stop offset="1" stop-color="#9c7430"/></radialGradient><radialGradient id="red" cx=".35" cy=".3" r=".8"><stop stop-color="#e2707c"/><stop offset="1" stop-color="#6e1220"/></radialGradient><radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#aebbd6"/></radialGradient><linearGradient id="pine" x1="0" x2="1"><stop stop-color="#2f6b52"/><stop offset="1" stop-color="#0c2b22"/></linearGradient></defs><path d="M0 270Q110 235 210 262T400 255V310H0Z" fill="url(#ball)"/><g id="tree" transform="translate(44 0) scale(.78 1)" tabindex="0" role="button" aria-label="圣诞树" style="cursor:pointer"><path d="M188 232h24v34h-24z" fill="#4a2c1d"/><path d="M200 130Q232.2 205.6 292 238Q246.0 226 227.6 242Q200 228 172.4 242Q154.0 226 108 238Q167.8 205.6 200 130Z" fill="url(#pine)"/><path d="M200 84Q225.9 151.2 274 180Q237.0 168 222.2 184Q200 170 177.8 184Q163.0 168 126 180Q174.1 151.2 200 84Z" fill="url(#pine)"/><path d="M200 44Q219.6 101.4 256 126Q228.0 114 216.8 130Q200 116 183.2 130Q172.0 114 144 126Q180.4 101.4 200 44Z" fill="url(#pine)"/><path d="M172 100q30 22 58 4M152 148q48 34 98 2M130 204q70 40 140 0" fill="none" stroke="#e8cf98" stroke-width="1.5" stroke-dasharray="1 4" stroke-linecap="round"/><path d="M190 83v4" stroke="#cfae6e"/><circle cx="190" cy="92" r="5" fill="url(#au)"/><path d="M218 110v4" stroke="#cfae6e"/><circle cx="218" cy="120" r="6" fill="url(#red)"/><path d="M174 136v4" stroke="#cfae6e"/><circle cx="174" cy="146" r="6" fill="url(#au)"/><path d="M212 162v4" stroke="#cfae6e"/><circle cx="212" cy="172" r="6" fill="url(#au)"/><path d="M160 183v4" stroke="#cfae6e"/><circle cx="160" cy="194" r="7" fill="url(#red)"/><path d="M246 197v4" stroke="#cfae6e"/><circle cx="246" cy="208" r="7" fill="url(#au)"/><path d="M196 212v4" stroke="#cfae6e"/><circle cx="196" cy="222" r="6" fill="url(#red)"/><path d="M200 18l7 18 19 1-15 12 5 19-16-11-16 11 5-19-15-12 19-1z" fill="url(#au)"/></g><g><circle cx="66" cy="240" r="34" fill="url(#ball)"/><circle cx="66" cy="190" r="23" fill="url(#ball)"/><path d="M45 207q21 12 43 0v9q-22 12-43 0zM78 213l8 32-11 2-6-32z" fill="url(#red)"/><path d="M45 172h42M53 171v-27h26v27" stroke="#1b1420" stroke-width="6" fill="#1b1420"/><path d="M53 165h26" stroke="#cfae6e" stroke-width="5"/><path d="M66 193l22 5-22 4z" fill="#d9813a"/><g fill="#1b1420"><circle cx="58" cy="186" r="2.5"/><circle cx="74" cy="186" r="2.5"/><circle cx="66" cy="230" r="3"/><circle cx="66" cy="244" r="3"/></g></g><rect x="128" y="240" width="44" height="36" fill="#7b2032"/><rect x="125" y="240" width="50" height="9" fill="#7b2032" stroke="#0004"/><path d="M150.0 240v36" stroke="url(#au)" stroke-width="7"/><path d="M150.0 240c-22-20-24 3 0 0c24 3 22-20 0 0" fill="none" stroke="url(#au)" stroke-width="3"/><rect x="262" y="232" width="54" height="46" fill="#1f3b63"/><rect x="259" y="232" width="60" height="9" fill="#1f3b63" stroke="#0004"/><path d="M289.0 232v46" stroke="url(#au)" stroke-width="7"/><path d="M289.0 232c-22-20-24 3 0 0c24 3 22-20 0 0" fill="none" stroke="url(#au)" stroke-width="3"/><rect x="322" y="250" width="38" height="30" fill="#7b2032"/><rect x="319" y="250" width="44" height="9" fill="#7b2032" stroke="#0004"/><path d="M341.0 250v30" stroke="url(#au)" stroke-width="7"/><path d="M341.0 250c-22-20-24 3 0 0c24 3 22-20 0 0" fill="none" stroke="url(#au)" stroke-width="3"/></svg>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+    // ↓↓ 文字、照片、礼物都改这里 ↓↓
+    const letter = `宇宙这么大，星星这么多，
+    我刚好遇见了你。
+    圣诞节快乐，往后的每一年，都想和你一起过。
+
+    `;
+    const giftName=" 底裤 但是我不懂你的size";
+    const secrets=["暗星一号：Merry Christmas","暗星二号：凭此星可兑换抱抱一个","暗星三号：luv u"];
+    const $=id=>document.getElementById(id);
+    let timer;
+    let last;
+    document.addEventListener('click',e=>last=e.target.closest('button,svg'),true);
+    const say=t=>{if(last)last.after($('toast'));$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)};
+    const show=id=>['s1','s2','s4','s5'].forEach(x=>$(x).hidden=x!==id);
+    $('card').onclick=()=>{$('letter').textContent=letter;show('s2')};
+    document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+    let tries=0,taps=0;
+    function scratch(text){
+      const w=document.createElement('div'),c=document.createElement('canvas');
+      w.className='scratch';w.textContent=text;w.append(c);$('gift').append(w);
+      c.width=w.clientWidth;c.height=w.clientHeight;
+      const x=c.getContext('2d');
+      const foil=x.createLinearGradient(0,0,c.width,c.height);
+      const no=$('gift').children.length;
+      const tone=no%2?['#8a2436','#c2566a','#4f0f1c']:['#8a6a2c','#f3dc9d','#7d5c22'];
+      tone.forEach((v,i)=>foil.addColorStop(i/2,v));
+      x.fillStyle=foil;x.fillRect(0,0,c.width,c.height);
+      x.fillStyle='#fff6dc';
+      for(let i=0;i<40;i++)x.fillRect(Math.random()*c.width,Math.random()*c.height,1.5,1.5);
+      x.strokeStyle='#fff0c8';x.lineWidth=1;x.strokeRect(7,7,c.width-14,c.height-14);x.setLineDash([2,4]);x.strokeRect(12,12,c.width-24,c.height-24);
+      x.fillStyle=no%2?'#fff0c8':'#3b2418';x.textAlign='center';
+      x.font='30px serif';x.fillText('❄\uFE0E',c.width/2,c.height/2-8);
+      x.font='15px serif';x.fillText(`第 ${no} 张星夜礼券`,c.width/2,c.height/2+28);
+      x.globalCompositeOperation='destination-out';
+      const rub=e=>{const r=c.getBoundingClientRect();x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,18,0,7);x.fill()};
+      c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);rub(e)};
+      c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))rub(e)};
+      c.onpointerup=()=>{
+        const d=x.getImageData(0,0,c.width,c.height).data;let n=0;
+        for(let i=3;i<d.length;i+=64)if(!d[i])n++;
+        if(n>d.length/64*.45){
+          c.remove();
+          const win=text.startsWith('真礼物');
+          w.classList.add(win?'win':'miss');
+          $('tip').textContent=win?'中奖啦！圣诞快乐':'哈哈，不是这张';
+          if(win)for(let i=0;i<40;i++){
+            const p=document.createElement('i');p.className='burst';
+            p.style.cssText=`left:${Math.random()*100}%;animation-delay:${Math.random()}s`;
+            document.body.append(p);setTimeout(()=>p.remove(),4000);
+          }
+        }
+      };
+    }
+    $('box').onclick=()=>{
+      const box=$('box'),g=$('gift');
+      if(tries<3){box.style.transform=`translateX(${[-70,70,0][tries]}px)`;$('tip').textContent=['哎呀，没点到～','手速不行哦','叫一声好听的，就给你开'][tries++];return}
+      if(!g.hidden)return;
+      box.classList.add('open');g.hidden=false;$('tip').textContent='好啦，给你';
+      g.textContent='恭喜你获得：洗碗 扫地 做家务券';
+      const b=document.createElement('button');b.className='btn';b.textContent='我不服';
+      b.onclick=()=>{
+        $('tip').textContent='6 张刮刮卡，只有 1 张是真礼物，刮刮看';
+        $('box').hidden=true;g.textContent='';g.className='cards';
+        const prizes=['谢谢惠顾','按摩服务（你给我）','带我去吃好吃的','爱你','再爱我一点就中了'];
+        prizes.splice(Math.floor(Math.random() * 6), 0, `真礼物：${giftName}`);
+        prizes.forEach(scratch);
+      };
+      let runs=0;
+      const reveal=b.onclick;
+      const flee=()=>{
+        const [dx,dy]=[[-90,0],[90,0],[-60,0],[0,0]][runs++];
+        b.style.transform=`translate(${dx}px,${dy}px)`;
+        $('tip').textContent=['想点我？追上再说','又没抓到','还差一点点','好吧，让你点'][runs-1];
+      };
+      b.style.transition='transform .2s';
+      b.onpointerenter=e=>{if(e.pointerType==='mouse'&&runs<4)flee()};
+      b.onclick=()=>runs<4?flee():reveal();
+      g.append(document.createElement('br'),b);
+    };
+    $('moon').onclick=()=>say('今晚月色很美，你也是');
+    const shakeTree = () => say(++taps < 5 ? '再摇一摇圣诞树…' : '叮！掉下来一个亲亲');
+    $('tree').addEventListener('click', shakeTree);
+    $('tree').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); shakeTree(); } });
+    let caught=0;
+    $('ginger').onclick=()=>{
+      if(caught>=5)return;
+      caught++;
+      $('catchTip').textContent=caught<5?`游戏一：抓住调皮的姜饼人 ${caught}/5`:'抓到啦！奖励：奶茶一杯';
+      $('ginger').style.left=Math.random()*75+'%';$('ginger').style.top=Math.random()*60+'%';
+    };
+    let open=[],done=0;
+    ['铃','雪','星','铃','雪','星'].sort(()=>Math.random()-.5).forEach(e=>{
+      const c=document.createElement('button');c.textContent='✦';c.setAttribute('aria-label','卡牌');
+      c.onclick=()=>{
+        if(open.length===2||c.textContent!=='✦')return;
+        c.textContent=e;open.push(c);
+        if(open.length<2)return;
+        if(open[0].textContent===e){open=[];if(++done===3)$('pairTip').textContent='全对！奖励：Face mask'}
+        else setTimeout(()=>{open.forEach(x=>x.textContent='✦');open=[]},800);
+      };
+      $('pairs').append(c);
+    });
+    const found=new Set();
+    [[6,30],[84,55],[10,86]].forEach(([x,y],i)=>{
+      const s=document.createElement('button');s.className='secret';s.textContent='✦';s.setAttribute('aria-label','暗星');
+      s.style.marginLeft=x+'%';
+      s.onclick=()=>{found.add(i);$('found').textContent=found.size<3?`已找到 ${found.size}/3 颗星星`:'三颗都找到了，奖励：一个愿望，我来实现';say(secrets[i])};
+      [$('count'),$('found'),document.querySelector('.scene')][i].after(s);
+    });
+    const now=new Date(),days=Math.round((new Date(now.getFullYear(),11,25)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+    $('count').textContent=days>0?`离圣诞节还有 ${days} 天`:days===0?'就是今天！':'圣诞过了，喜欢你这件事没过期';
+    for(let i=0;i<70;i++){const d=document.createElement('i');d.className='dot';d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:.2;animation-delay:-${Math.random()*3}s`;document.body.append(d)}
+    const m=document.createElement('i');m.className='shoot';document.body.append(m);
+</script>
+</body>
+</html>
